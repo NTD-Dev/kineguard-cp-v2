@@ -1,0 +1,794 @@
+{
+  "latency_ms_per_stride": {
+    "mean": 1.3634618811112078,
+    "std": 0.05028582575156043
+  },
+  "exp1_occ20": {
+    "flex_rmse": {
+      "1-Harmonic_PC_AEKF (v1)": 13.839809618762317,
+      "2-Harmonic_PC_AEKF (v2 Ours)": 3.770450046891539,
+      "Moving_Avg": 9.841107773324119,
+      "Raw_Sensor": 13.561989698021222,
+      "Savitzky_Golay": 11.308867168848852,
+      "Standard_KF": 13.17831709700091
+    },
+    "valgus_rmse": {
+      "1-Harmonic_PC_AEKF (v1)": 2.7449520077578122,
+      "2-Harmonic_PC_AEKF (v2 Ours)": 1.9006272151015708,
+      "Moving_Avg": 6.121972417743043,
+      "Raw_Sensor": 8.76844786023045,
+      "Savitzky_Golay": 7.331890862455856,
+      "Standard_KF": 7.874407404306192
+    },
+    "tibia_rmse": {
+      "1-Harmonic_PC_AEKF (v1)": 3.4625388262327244,
+      "2-Harmonic_PC_AEKF (v2 Ours)": 2.57234086626604,
+      "Moving_Avg": 4.188389384248664,
+      "Raw_Sensor": 5.757168271164922,
+      "Savitzky_Golay": 4.876693469669034,
+      "Standard_KF": 5.436917160373776
+    },
+    "overall_rmse": {
+      "1-Harmonic_PC_AEKF (v1)": 8.391700150187933,
+      "2-Harmonic_PC_AEKF (v2 Ours)": 2.8901874902827016,
+      "Moving_Avg": 7.116927451360158,
+      "Raw_Sensor": 9.900521770920673,
+      "Savitzky_Golay": 8.277125682300277,
+      "Standard_KF": 9.404930915669244
+    }
+  },
+  "exp2_means": {
+    "rmse": {
+      "1-Harmonic v1 + ACI (No 2-Harm/Bias)": 22.64916925504929,
+      "KineGuard-CP v2 (Full Ours)": 10.95323250136978,
+      "No-Clamp v2 + Bias + ACI (Abl: No Clamp)": 10.962434354842268,
+      "No-Gate v2 + Bias + ACI (Abl: No Gate)": 11.100895421201253,
+      "PC-AEKF v2 + ACI (Abl: No Bias Adapt)": 17.019384247306895,
+      "PC-AEKF v2 + Rolling CP (Fixed \u03b1)": 10.95323250136978,
+      "PC-AEKF v2 + Static SCP (No ACI/Bias)": 17.019384247306895,
+      "Raw + Gaussian": 24.87768838054575,
+      "Raw + Static SCP": 24.87768838054575,
+      "Std-KF + Static SCP": 24.641294763789823
+    },
+    "shift_rmse": {
+      "1-Harmonic v1 + ACI (No 2-Harm/Bias)": 32.811688911196136,
+      "KineGuard-CP v2 (Full Ours)": 14.697669996221071,
+      "No-Clamp v2 + Bias + ACI (Abl: No Clamp)": 14.68180971077688,
+      "No-Gate v2 + Bias + ACI (Abl: No Gate)": 13.503720228023756,
+      "PC-AEKF v2 + ACI (Abl: No Bias Adapt)": 24.67023765903877,
+      "PC-AEKF v2 + Rolling CP (Fixed \u03b1)": 14.697669996221071,
+      "PC-AEKF v2 + Static SCP (No ACI/Bias)": 24.67023765903877,
+      "Raw + Gaussian": 36.14657030874285,
+      "Raw + Static SCP": 36.14657030874285,
+      "Std-KF + Static SCP": 35.6256488162894
+    },
+    "coverage": {
+      "1-Harmonic v1 + ACI (No 2-Harm/Bias)": 0.8827777777777778,
+      "KineGuard-CP v2 (Full Ours)": 0.8908333333333334,
+      "No-Clamp v2 + Bias + ACI (Abl: No Clamp)": 0.8930555555555555,
+      "No-Gate v2 + Bias + ACI (Abl: No Gate)": 0.8966666666666667,
+      "PC-AEKF v2 + ACI (Abl: No Bias Adapt)": 0.8858333333333333,
+      "PC-AEKF v2 + Rolling CP (Fixed \u03b1)": 0.8702777777777777,
+      "PC-AEKF v2 + Static SCP (No ACI/Bias)": 0.6802777777777778,
+      "Raw + Gaussian": 0.4091666666666667,
+      "Raw + Static SCP": 0.6174999999999999,
+      "Std-KF + Static SCP": 0.6230555555555555
+    },
+    "shift_coverage": {
+      "1-Harmonic v1 + ACI (No 2-Harm/Bias)": 0.8614285714285714,
+      "KineGuard-CP v2 (Full Ours)": 0.885,
+      "No-Clamp v2 + Bias + ACI (Abl: No Clamp)": 0.8885714285714286,
+      "No-Gate v2 + Bias + ACI (Abl: No Gate)": 0.8907142857142857,
+      "PC-AEKF v2 + ACI (Abl: No Bias Adapt)": 0.8699999999999999,
+      "PC-AEKF v2 + Rolling CP (Fixed \u03b1)": 0.8228571428571427,
+      "PC-AEKF v2 + Static SCP (No ACI/Bias)": 0.3442857142857143,
+      "Raw + Gaussian": 0.04642857142857143,
+      "Raw + Static SCP": 0.17857142857142855,
+      "Std-KF + Static SCP": 0.19357142857142856
+    },
+    "mean_width": {
+      "1-Harmonic v1 + ACI (No 2-Harm/Bias)": 56.634975967164436,
+      "KineGuard-CP v2 (Full Ours)": 32.96076470210035,
+      "No-Clamp v2 + Bias + ACI (Abl: No Clamp)": 32.88378718060208,
+      "No-Gate v2 + Bias + ACI (Abl: No Gate)": 35.55183511612554,
+      "PC-AEKF v2 + ACI (Abl: No Bias Adapt)": 45.39324175719575,
+      "PC-AEKF v2 + Rolling CP (Fixed \u03b1)": 29.6634014935155,
+      "PC-AEKF v2 + Static SCP (No ACI/Bias)": 27.030563808478256,
+      "Raw + Gaussian": 24.81585883890278,
+      "Raw + Static SCP": 42.51017704642725,
+      "Std-KF + Static SCP": 42.34933812667863
+    },
+    "winkler": {
+      "1-Harmonic v1 + ACI (No 2-Harm/Bias)": 77.72821516182728,
+      "KineGuard-CP v2 (Full Ours)": 46.10586055623459,
+      "No-Clamp v2 + Bias + ACI (Abl: No Clamp)": 46.330792374574045,
+      "No-Gate v2 + Bias + ACI (Abl: No Gate)": 46.82465020765138,
+      "PC-AEKF v2 + ACI (Abl: No Bias Adapt)": 62.600986056464706,
+      "PC-AEKF v2 + Rolling CP (Fixed \u03b1)": 47.14190485839722,
+      "PC-AEKF v2 + Static SCP (No ACI/Bias)": 109.8319010943629,
+      "Raw + Gaussian": 222.86533621381236,
+      "Raw + Static SCP": 154.27911699545072,
+      "Std-KF + Static SCP": 151.78222465481127
+    },
+    "missed_high_risk": {
+      "1-Harmonic v1 + ACI (No 2-Harm/Bias)": 0.039451006067791346,
+      "KineGuard-CP v2 (Full Ours)": 0.01626421878103633,
+      "No-Clamp v2 + Bias + ACI (Abl: No Clamp)": 0.0173430919285441,
+      "No-Gate v2 + Bias + ACI (Abl: No Gate)": 0.018897654598355726,
+      "PC-AEKF v2 + ACI (Abl: No Bias Adapt)": 0.038708627152909264,
+      "PC-AEKF v2 + Rolling CP (Fixed \u03b1)": 0.02869865628246699,
+      "PC-AEKF v2 + Static SCP (No ACI/Bias)": 0.3708027769511103,
+      "Raw + Gaussian": 0.9832793731433409,
+      "Raw + Static SCP": 0.6767939385121247,
+      "Std-KF + Static SCP": 0.6410404946652232
+    }
+  },
+  "exp2_stds": {
+    "rmse": {
+      "1-Harmonic v1 + ACI (No 2-Harm/Bias)": 2.69933152594503,
+      "KineGuard-CP v2 (Full Ours)": 1.2301320860759544,
+      "No-Clamp v2 + Bias + ACI (Abl: No Clamp)": 1.2433256935523125,
+      "No-Gate v2 + Bias + ACI (Abl: No Gate)": 0.5008726230265166,
+      "PC-AEKF v2 + ACI (Abl: No Bias Adapt)": 2.7295066329753803,
+      "PC-AEKF v2 + Rolling CP (Fixed \u03b1)": 1.2301320860759544,
+      "PC-AEKF v2 + Static SCP (No ACI/Bias)": 2.7295066329753803,
+      "Raw + Gaussian": 2.196288838045303,
+      "Raw + Static SCP": 2.196288838045303,
+      "Std-KF + Static SCP": 2.3260478232429906
+    },
+    "shift_rmse": {
+      "1-Harmonic v1 + ACI (No 2-Harm/Bias)": 5.481473967850942,
+      "KineGuard-CP v2 (Full Ours)": 1.6222032522559169,
+      "No-Clamp v2 + Bias + ACI (Abl: No Clamp)": 1.6360356328872334,
+      "No-Gate v2 + Bias + ACI (Abl: No Gate)": 1.1101773112583846,
+      "PC-AEKF v2 + ACI (Abl: No Bias Adapt)": 5.161983030727036,
+      "PC-AEKF v2 + Rolling CP (Fixed \u03b1)": 1.6222032522559169,
+      "PC-AEKF v2 + Static SCP (No ACI/Bias)": 5.161983030727036,
+      "Raw + Gaussian": 4.846118824097319,
+      "Raw + Static SCP": 4.846118824097319,
+      "Std-KF + Static SCP": 5.216010821152796
+    },
+    "coverage": {
+      "1-Harmonic v1 + ACI (No 2-Harm/Bias)": 0.008994258510841442,
+      "KineGuard-CP v2 (Full Ours)": 0.006315044898714099,
+      "No-Clamp v2 + Bias + ACI (Abl: No Clamp)": 0.005058141488890724,
+      "No-Gate v2 + Bias + ACI (Abl: No Gate)": 0.004559903787045136,
+      "PC-AEKF v2 + ACI (Abl: No Bias Adapt)": 0.007090567914231488,
+      "PC-AEKF v2 + Rolling CP (Fixed \u03b1)": 0.008695819912499165,
+      "PC-AEKF v2 + Static SCP (No ACI/Bias)": 0.058697000619634655,
+      "Raw + Gaussian": 0.05196824516493767,
+      "Raw + Static SCP": 0.031595796349808275,
+      "Std-KF + Static SCP": 0.03154434155408179
+    },
+    "shift_coverage": {
+      "1-Harmonic v1 + ACI (No 2-Harm/Bias)": 0.02625987615348046,
+      "KineGuard-CP v2 (Full Ours)": 0.022456545937082042,
+      "No-Clamp v2 + Bias + ACI (Abl: No Clamp)": 0.022034052349558228,
+      "No-Gate v2 + Bias + ACI (Abl: No Gate)": 0.01623868688240758,
+      "PC-AEKF v2 + ACI (Abl: No Bias Adapt)": 0.02312809331359232,
+      "PC-AEKF v2 + Rolling CP (Fixed \u03b1)": 0.029092984009588454,
+      "PC-AEKF v2 + Static SCP (No ACI/Bias)": 0.15600407607112574,
+      "Raw + Gaussian": 0.04244792095680679,
+      "Raw + Static SCP": 0.08848892592150238,
+      "Std-KF + Static SCP": 0.10894228312566051
+    },
+    "mean_width": {
+      "1-Harmonic v1 + ACI (No 2-Harm/Bias)": 4.872981313664025,
+      "KineGuard-CP v2 (Full Ours)": 2.9482914197527776,
+      "No-Clamp v2 + Bias + ACI (Abl: No Clamp)": 2.948326146746494,
+      "No-Gate v2 + Bias + ACI (Abl: No Gate)": 1.8281479407040429,
+      "PC-AEKF v2 + ACI (Abl: No Bias Adapt)": 4.292620693737753,
+      "PC-AEKF v2 + Rolling CP (Fixed \u03b1)": 2.676593156476564,
+      "PC-AEKF v2 + Static SCP (No ACI/Bias)": 1.9834769496631848,
+      "Raw + Gaussian": 0.8004210263346603,
+      "Raw + Static SCP": 1.1414097229873839,
+      "Std-KF + Static SCP": 1.572455059756945
+    },
+    "winkler": {
+      "1-Harmonic v1 + ACI (No 2-Harm/Bias)": 5.710747559010128,
+      "KineGuard-CP v2 (Full Ours)": 5.327412625897642,
+      "No-Clamp v2 + Bias + ACI (Abl: No Clamp)": 5.111443080148187,
+      "No-Gate v2 + Bias + ACI (Abl: No Gate)": 2.9750404034458544,
+      "PC-AEKF v2 + ACI (Abl: No Bias Adapt)": 6.014492431463948,
+      "PC-AEKF v2 + Rolling CP (Fixed \u03b1)": 5.837875939931025,
+      "PC-AEKF v2 + Static SCP (No ACI/Bias)": 31.45525704001521,
+      "Raw + Gaussian": 29.327907417653865,
+      "Raw + Static SCP": 30.4560047594694,
+      "Std-KF + Static SCP": 32.393570390448836
+    },
+    "missed_high_risk": {
+      "1-Harmonic v1 + ACI (No 2-Harm/Bias)": 0.025851986162750674,
+      "KineGuard-CP v2 (Full Ours)": 0.016460752527377314,
+      "No-Clamp v2 + Bias + ACI (Abl: No Clamp)": 0.018863038620440004,
+      "No-Gate v2 + Bias + ACI (Abl: No Gate)": 0.0146880146549263,
+      "PC-AEKF v2 + ACI (Abl: No Bias Adapt)": 0.023098328893351235,
+      "PC-AEKF v2 + Rolling CP (Fixed \u03b1)": 0.019418581325544925,
+      "PC-AEKF v2 + Static SCP (No ACI/Bias)": 0.0951984684852526,
+      "Raw + Gaussian": 0.015641529049172216,
+      "Raw + Static SCP": 0.09062824137806959,
+      "Std-KF + Static SCP": 0.0898244663996326
+    }
+  },
+  "stat_tests": {
+    "Raw + Gaussian": {
+      "rmse": {
+        "ours_mean": 10.95323250136978,
+        "base_mean": 24.87768838054575,
+        "delta": -13.92445587917597,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -6.617593380836615
+      },
+      "mean_width": {
+        "ours_mean": 32.960764702100356,
+        "base_mean": 24.81585883890278,
+        "delta": 8.14490586319757,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": 2.500211247999716
+      },
+      "winkler": {
+        "ours_mean": 46.10586055623459,
+        "base_mean": 222.86533621381236,
+        "delta": -176.75947565757778,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -5.943116865084607
+      },
+      "shift_coverage": {
+        "ours_mean": 0.885,
+        "base_mean": 0.04642857142857142,
+        "delta": 0.8385714285714286,
+        "wilcoxon_p": 8.670731863656777e-05,
+        "cohen_d": 17.648123972070994
+      },
+      "missed_high_risk": {
+        "ours_mean": 0.01626421878103633,
+        "base_mean": 0.9832793731433407,
+        "delta": -0.9670151543623045,
+        "wilcoxon_p": 8.720229793087962e-05,
+        "cohen_d": -42.57540172323644
+      }
+    },
+    "Raw + Static SCP": {
+      "rmse": {
+        "ours_mean": 10.95323250136978,
+        "base_mean": 24.87768838054575,
+        "delta": -13.92445587917597,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -6.617593380836615
+      },
+      "mean_width": {
+        "ours_mean": 32.960764702100356,
+        "base_mean": 42.510177046427245,
+        "delta": -9.549412344326901,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -2.7994304166106065
+      },
+      "winkler": {
+        "ours_mean": 46.10586055623459,
+        "base_mean": 154.27911699545075,
+        "delta": -108.17325643921615,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -3.5062494212798665
+      },
+      "shift_coverage": {
+        "ours_mean": 0.885,
+        "base_mean": 0.17857142857142855,
+        "delta": 0.7064285714285713,
+        "wilcoxon_p": 8.794879347050151e-05,
+        "cohen_d": 7.450635880807545
+      },
+      "missed_high_risk": {
+        "ours_mean": 0.01626421878103633,
+        "base_mean": 0.6767939385121247,
+        "delta": -0.6605297197310882,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -7.176013850517718
+      }
+    },
+    "Std-KF + Static SCP": {
+      "rmse": {
+        "ours_mean": 10.95323250136978,
+        "base_mean": 24.641294763789823,
+        "delta": -13.688062262420043,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -5.9950269069475395
+      },
+      "mean_width": {
+        "ours_mean": 32.960764702100356,
+        "base_mean": 42.34933812667863,
+        "delta": -9.388573424578286,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -2.5535799396952577
+      },
+      "winkler": {
+        "ours_mean": 46.10586055623459,
+        "base_mean": 151.7822246548113,
+        "delta": -105.67636409857671,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -3.2089479488841985
+      },
+      "shift_coverage": {
+        "ours_mean": 0.885,
+        "base_mean": 0.19357142857142856,
+        "delta": 0.6914285714285715,
+        "wilcoxon_p": 8.769942375590214e-05,
+        "cohen_d": 5.899576653616652
+      },
+      "missed_high_risk": {
+        "ours_mean": 0.01626421878103633,
+        "base_mean": 0.6410404946652232,
+        "delta": -0.6247762758841867,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -6.847882115718978
+      }
+    },
+    "PC-AEKF v2 + Static SCP (No ACI/Bias)": {
+      "rmse": {
+        "ours_mean": 10.95323250136978,
+        "base_mean": 17.019384247306892,
+        "delta": -6.066151745937116,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -2.3835695134937667
+      },
+      "mean_width": {
+        "ours_mean": 32.960764702100356,
+        "base_mean": 27.030563808478256,
+        "delta": 5.930200893622096,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": 1.4984718430796713
+      },
+      "winkler": {
+        "ours_mean": 46.10586055623459,
+        "base_mean": 109.83190109436293,
+        "delta": -63.72604053812834,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -2.0025636101037927
+      },
+      "shift_coverage": {
+        "ours_mean": 0.885,
+        "base_mean": 0.3442857142857143,
+        "delta": 0.5407142857142857,
+        "wilcoxon_p": 8.819870204194453e-05,
+        "cohen_d": 3.442744012877367
+      },
+      "missed_high_risk": {
+        "ours_mean": 0.01626421878103633,
+        "base_mean": 0.37080277695111036,
+        "delta": -0.35453855817007407,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -3.7920254004515472
+      }
+    },
+    "1-Harmonic v1 + ACI (No 2-Harm/Bias)": {
+      "rmse": {
+        "ours_mean": 10.95323250136978,
+        "base_mean": 22.64916925504929,
+        "delta": -11.695936753679513,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -4.546889751059419
+      },
+      "mean_width": {
+        "ours_mean": 32.960764702100356,
+        "base_mean": 56.63497596716445,
+        "delta": -23.674211265064088,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -6.388501167718056
+      },
+      "winkler": {
+        "ours_mean": 46.10586055623459,
+        "base_mean": 77.72821516182726,
+        "delta": -31.622354605592683,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -7.930572688443703
+      },
+      "shift_coverage": {
+        "ours_mean": 0.885,
+        "base_mean": 0.8614285714285715,
+        "delta": 0.02357142857142857,
+        "wilcoxon_p": 0.0016589696979125504,
+        "cohen_d": 0.9242802453390586
+      },
+      "missed_high_risk": {
+        "ours_mean": 0.01626421878103633,
+        "base_mean": 0.03945100606779135,
+        "delta": -0.023186787286755016,
+        "wilcoxon_p": 0.001343698482947918,
+        "cohen_d": -0.9648672481301139
+      }
+    },
+    "PC-AEKF v2 + ACI (Abl: No Bias Adapt)": {
+      "rmse": {
+        "ours_mean": 10.95323250136978,
+        "base_mean": 17.019384247306892,
+        "delta": -6.066151745937116,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -2.3835695134937667
+      },
+      "mean_width": {
+        "ours_mean": 32.960764702100356,
+        "base_mean": 45.39324175719576,
+        "delta": -12.432477055095404,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -3.614667582910922
+      },
+      "winkler": {
+        "ours_mean": 46.10586055623459,
+        "base_mean": 62.60098605646472,
+        "delta": -16.495125500230113,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": -4.674244271078675
+      },
+      "shift_coverage": {
+        "ours_mean": 0.885,
+        "base_mean": 0.8700000000000001,
+        "delta": 0.014999999999999996,
+        "wilcoxon_p": 0.004864061640126166,
+        "cohen_d": 0.8226891560583266
+      },
+      "missed_high_risk": {
+        "ours_mean": 0.01626421878103633,
+        "base_mean": 0.03870862715290928,
+        "delta": -0.022444408371872938,
+        "wilcoxon_p": 0.0006533107814151376,
+        "cohen_d": -1.3225308002641565
+      }
+    },
+    "PC-AEKF v2 + Rolling CP (Fixed \u03b1)": {
+      "rmse": {
+        "ours_mean": 10.95323250136978,
+        "base_mean": 10.95323250136978,
+        "delta": 0.0,
+        "wilcoxon_p": 1.0,
+        "cohen_d": 0.0
+      },
+      "mean_width": {
+        "ours_mean": 32.960764702100356,
+        "base_mean": 29.663401493515494,
+        "delta": 3.297363208584855,
+        "wilcoxon_p": 1.9073486328125e-06,
+        "cohen_d": 2.9794156361545996
+      },
+      "winkler": {
+        "ours_mean": 46.10586055623459,
+        "base_mean": 47.141904858397226,
+        "delta": -1.03604430216263,
+        "wilcoxon_p": 0.0023250579833984375,
+        "cohen_d": -0.721404835408849
+      },
+      "shift_coverage": {
+        "ours_mean": 0.885,
+        "base_mean": 0.822857142857143,
+        "delta": 0.062142857142857125,
+        "wilcoxon_p": 8.222946701510733e-05,
+        "cohen_d": 2.9068075211040982
+      },
+      "missed_high_risk": {
+        "ours_mean": 0.01626421878103633,
+        "base_mean": 0.02869865628246699,
+        "delta": -0.012434437501430662,
+        "wilcoxon_p": 0.005033508200606249,
+        "cohen_d": -0.8888366909922051
+      }
+    },
+    "No-Gate v2 + Bias + ACI (Abl: No Gate)": {
+      "rmse": {
+        "ours_mean": 10.95323250136978,
+        "base_mean": 11.100895421201253,
+        "delta": -0.1476629198314737,
+        "wilcoxon_p": 0.4523754119873047,
+        "cohen_d": -0.13391782045021505
+      },
+      "mean_width": {
+        "ours_mean": 32.960764702100356,
+        "base_mean": 35.55183511612553,
+        "delta": -2.5910704140251872,
+        "wilcoxon_p": 0.0023250579833984375,
+        "cohen_d": -0.8276962244083005
+      },
+      "winkler": {
+        "ours_mean": 46.10586055623459,
+        "base_mean": 46.82465020765139,
+        "delta": -0.7187896514167893,
+        "wilcoxon_p": 0.5216732025146484,
+        "cohen_d": -0.1301187239273638
+      },
+      "shift_coverage": {
+        "ours_mean": 0.885,
+        "base_mean": 0.8907142857142857,
+        "delta": -0.005714285714285716,
+        "wilcoxon_p": 0.39118685601988124,
+        "cohen_d": -0.23553015211378875
+      },
+      "missed_high_risk": {
+        "ours_mean": 0.01626421878103633,
+        "base_mean": 0.018897654598355726,
+        "delta": -0.002633435817319397,
+        "wilcoxon_p": 0.6456034208766697,
+        "cohen_d": -0.1647336306175252
+      }
+    }
+  },
+  "exp4_delayed_feedback": {
+    "KineGuard-CP v2 (Full)_d1": {
+      "rmse": 10.95323250136978,
+      "shift_rmse": 14.697669996221071,
+      "coverage": 0.8908333333333334,
+      "shift_coverage": 0.885,
+      "mean_width": 32.96076470210035,
+      "winkler": 46.10586055623459,
+      "missed_high_risk": 0.01626421878103633
+    },
+    "KineGuard-CP v2 (Full)_d3": {
+      "rmse": 11.327499874842271,
+      "shift_rmse": 15.223100324499956,
+      "coverage": 0.89,
+      "shift_coverage": 0.8821428571428571,
+      "mean_width": 33.29516692216717,
+      "winkler": 48.26268170392352,
+      "missed_high_risk": 0.024773719395373494
+    },
+    "KineGuard-CP v2 (Full)_d5": {
+      "rmse": 11.526540964335812,
+      "shift_rmse": 15.521736575568735,
+      "coverage": 0.8847222222222222,
+      "shift_coverage": 0.8721428571428571,
+      "mean_width": 33.94139659536766,
+      "winkler": 49.94013448091182,
+      "missed_high_risk": 0.027226796937506136
+    },
+    "KineGuard-CP v2 (Full)_d10": {
+      "rmse": 11.770764295611539,
+      "shift_rmse": 15.865476554770215,
+      "coverage": 0.8741666666666668,
+      "shift_coverage": 0.8571428571428571,
+      "mean_width": 34.515878716361456,
+      "winkler": 52.835291940039994,
+      "missed_high_risk": 0.047307518588824614
+    },
+    "PC-AEKF v2 + Rolling CP_d1": {
+      "rmse": 10.95323250136978,
+      "shift_rmse": 14.697669996221071,
+      "coverage": 0.8702777777777777,
+      "shift_coverage": 0.8228571428571427,
+      "mean_width": 29.6634014935155,
+      "winkler": 47.14190485839722,
+      "missed_high_risk": 0.02869865628246699
+    },
+    "PC-AEKF v2 + Rolling CP_d3": {
+      "rmse": 11.327499874842271,
+      "shift_rmse": 15.223100324499956,
+      "coverage": 0.8641666666666667,
+      "shift_coverage": 0.8092857142857144,
+      "mean_width": 29.956610554802257,
+      "winkler": 49.33879094857488,
+      "missed_high_risk": 0.04230860746473446
+    },
+    "PC-AEKF v2 + Rolling CP_d5": {
+      "rmse": 11.526540964335812,
+      "shift_rmse": 15.521736575568735,
+      "coverage": 0.8622222222222222,
+      "shift_coverage": 0.805,
+      "mean_width": 30.163093103085735,
+      "winkler": 50.72222171292993,
+      "missed_high_risk": 0.05066577140599558
+    },
+    "PC-AEKF v2 + Rolling CP_d10": {
+      "rmse": 11.770764295611539,
+      "shift_rmse": 15.865476554770215,
+      "coverage": 0.8588888888888888,
+      "shift_coverage": 0.7849999999999999,
+      "mean_width": 30.774407272119333,
+      "winkler": 53.51479349394731,
+      "missed_high_risk": 0.07101762903774425
+    },
+    "Static SCP (No Feedback)_d-1": {
+      "rmse": 17.019384247306895,
+      "shift_rmse": 24.67023765903877,
+      "coverage": 0.6802777777777778,
+      "shift_coverage": 0.3442857142857143,
+      "mean_width": 27.030563808478256,
+      "winkler": 109.8319010943629,
+      "missed_high_risk": 0.3708027769511103
+    }
+  },
+  "exp4_d10_vs_scp_stat": {
+    "rmse": {
+      "d10_mean": 11.770764295611539,
+      "scp_mean": 17.019384247306892,
+      "delta": -5.248619951695355,
+      "wilcoxon_p": 1.9073486328125e-06,
+      "cohen_d": -2.1848477870907477
+    },
+    "winkler": {
+      "d10_mean": 52.835291940039994,
+      "scp_mean": 109.83190109436293,
+      "delta": -56.99660915432291,
+      "wilcoxon_p": 1.9073486328125e-06,
+      "cohen_d": -1.8728224095072654
+    },
+    "shift_coverage": {
+      "d10_mean": 0.8571428571428571,
+      "scp_mean": 0.3442857142857143,
+      "delta": 0.5128571428571428,
+      "wilcoxon_p": 8.844915021211901e-05,
+      "cohen_d": 3.2240520185980817
+    },
+    "missed_high_risk": {
+      "d10_mean": 0.047307518588824614,
+      "scp_mean": 0.37080277695111036,
+      "delta": -0.32349525836228576,
+      "wilcoxon_p": 8.844915021211901e-05,
+      "cohen_d": -3.3031125452979064
+    }
+  },
+  "phase2_pamap2": {
+    "n_subjects": 8,
+    "subjects": [
+      "subject101",
+      "subject102",
+      "subject103",
+      "subject104",
+      "subject105",
+      "subject106",
+      "subject107",
+      "subject108"
+    ],
+    "filter_means": {
+      "tibia_rmse": {
+        "Moving_Avg": 2.7421911881354544,
+        "PC_AEKF_v2": 1.7818751972222524,
+        "Raw_Sensor": 4.007279983895246,
+        "Standard_KF": 3.7219518708610457
+      },
+      "overall_rmse": {
+        "Moving_Avg": 7.9524658129643395,
+        "PC_AEKF_v2": 11.116132004545632,
+        "Raw_Sensor": 7.105100060635255,
+        "Standard_KF": 7.631211329405163
+      }
+    },
+    "loso_means": {
+      "rmse": {
+        "KineGuard-CP v2 (Full)": 3.3123525005308485,
+        "PC-AEKF v2 + Rolling CP": 3.3123525005308485,
+        "PC-AEKF v2 + Static SCP": 8.622835118965954,
+        "Raw + Static SCP": 8.763955220385485
+      },
+      "coverage": {
+        "KineGuard-CP v2 (Full)": 0.8971638594591286,
+        "PC-AEKF v2 + Rolling CP": 0.8789817753627494,
+        "PC-AEKF v2 + Static SCP": 0.961017738162823,
+        "Raw + Static SCP": 0.9625033612520439
+      },
+      "mean_width": {
+        "KineGuard-CP v2 (Full)": 11.386619687793273,
+        "PC-AEKF v2 + Rolling CP": 10.2407269426222,
+        "PC-AEKF v2 + Static SCP": 36.789392110918115,
+        "Raw + Static SCP": 38.06875673701203
+      },
+      "winkler": {
+        "KineGuard-CP v2 (Full)": 15.065533903953995,
+        "PC-AEKF v2 + Rolling CP": 14.715075611546554,
+        "PC-AEKF v2 + Static SCP": 41.369951605785516,
+        "Raw + Static SCP": 43.50688104561083
+      }
+    },
+    "loso_stds": {
+      "rmse": {
+        "KineGuard-CP v2 (Full)": 0.29701362275751086,
+        "PC-AEKF v2 + Rolling CP": 0.29701362275751086,
+        "PC-AEKF v2 + Static SCP": 2.3013826487370506,
+        "Raw + Static SCP": 2.507239412567944
+      },
+      "coverage": {
+        "KineGuard-CP v2 (Full)": 0.000946559890391101,
+        "PC-AEKF v2 + Rolling CP": 0.0018888507129114056,
+        "PC-AEKF v2 + Static SCP": 0.07483701394188726,
+        "Raw + Static SCP": 0.08008448393396164
+      },
+      "mean_width": {
+        "KineGuard-CP v2 (Full)": 1.1147205007142305,
+        "PC-AEKF v2 + Rolling CP": 0.9473912751394433,
+        "PC-AEKF v2 + Static SCP": 4.790002608649538,
+        "Raw + Static SCP": 5.6659485946165535
+      },
+      "winkler": {
+        "KineGuard-CP v2 (Full)": 1.4145414448613136,
+        "PC-AEKF v2 + Rolling CP": 1.3355012216321007,
+        "PC-AEKF v2 + Static SCP": 6.627884386326825,
+        "Raw + Static SCP": 8.662245272460863
+      }
+    },
+    "stat_tests": {
+      "Raw + Static SCP": {
+        "rmse": {
+          "ours_mean": 3.3123525005308485,
+          "base_mean": 8.763955220385485,
+          "delta": -5.4516027198546375,
+          "wilcoxon_p": 0.0078125,
+          "cohen_d": -2.1692187513688554
+        },
+        "coverage": {
+          "ours_mean": 0.8971638594591285,
+          "base_mean": 0.9625033612520439,
+          "delta": -0.06533950179291541,
+          "wilcoxon_p": 0.1953125,
+          "cohen_d": -0.8206940503700907
+        },
+        "mean_width": {
+          "ours_mean": 11.386619687793274,
+          "base_mean": 38.06875673701202,
+          "delta": -26.682137049218756,
+          "wilcoxon_p": 0.0078125,
+          "cohen_d": -4.135777378144771
+        },
+        "winkler": {
+          "ours_mean": 15.065533903953995,
+          "base_mean": 43.50688104561083,
+          "delta": -28.44134714165684,
+          "wilcoxon_p": 0.0078125,
+          "cohen_d": -3.6685901716738596
+        }
+      },
+      "PC-AEKF v2 + Static SCP": {
+        "rmse": {
+          "ours_mean": 3.3123525005308485,
+          "base_mean": 8.622835118965956,
+          "delta": -5.310482618435106,
+          "wilcoxon_p": 0.0078125,
+          "cohen_d": -2.310188590557549
+        },
+        "coverage": {
+          "ours_mean": 0.8971638594591285,
+          "base_mean": 0.961017738162823,
+          "delta": -0.06385387870369444,
+          "wilcoxon_p": 0.1953125,
+          "cohen_d": -0.858796483872829
+        },
+        "mean_width": {
+          "ours_mean": 11.386619687793274,
+          "base_mean": 36.78939211091811,
+          "delta": -25.402772423124837,
+          "wilcoxon_p": 0.0078125,
+          "cohen_d": -4.540354908811313
+        },
+        "winkler": {
+          "ours_mean": 15.065533903953995,
+          "base_mean": 41.369951605785516,
+          "delta": -26.304417701831518,
+          "wilcoxon_p": 0.0078125,
+          "cohen_d": -4.543057051955267
+        }
+      },
+      "PC-AEKF v2 + Rolling CP": {
+        "rmse": {
+          "ours_mean": 3.3123525005308485,
+          "base_mean": 3.3123525005308485,
+          "delta": 0.0,
+          "wilcoxon_p": 1.0,
+          "cohen_d": 0.0
+        },
+        "coverage": {
+          "ours_mean": 0.8971638594591285,
+          "base_mean": 0.8789817753627494,
+          "delta": 0.01818208409637917,
+          "wilcoxon_p": 0.0078125,
+          "cohen_d": 9.151618882455145
+        },
+        "mean_width": {
+          "ours_mean": 11.386619687793274,
+          "base_mean": 10.2407269426222,
+          "delta": 1.145892745171074,
+          "wilcoxon_p": 0.0078125,
+          "cohen_d": 6.124101501675615
+        },
+        "winkler": {
+          "ours_mean": 15.065533903953995,
+          "base_mean": 14.715075611546554,
+          "delta": 0.35045829240744086,
+          "wilcoxon_p": 0.0078125,
+          "cohen_d": 3.3180505100393374
+        }
+      }
+    }
+  }
+}
